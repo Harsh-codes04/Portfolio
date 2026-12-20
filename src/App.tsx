@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Check, Copy, FileText, Mail } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Check, Copy, FileText, Mail, User } from 'lucide-react'
 import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from './components/BrandIcons'
 import { portfolio } from './data/portfolio'
 import { projects } from './data/projects'
@@ -8,7 +8,10 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 export default function App() {
   const [copied, setCopied] = useState(false)
+  const [photoFailed, setPhotoFailed] = useState(false)
   const timerRef = useRef<number | null>(null)
+
+  const showPhoto = Boolean(portfolio.photoUrl && !photoFailed)
 
   useEffect(() => {
     return () => {
@@ -42,15 +45,21 @@ export default function App() {
             {portfolio.name}
           </a>
 
-          <nav aria-label="Primary" className="flex items-center gap-4 text-sm sm:gap-6">
+          <nav aria-label="Primary" className="flex items-center gap-4 text-sm sm:gap-5">
             <a href="#projects" className="nav-link text-slate-600 hover:text-slate-900">
               Projects
             </a>
             <a href="#skills" className="nav-link text-slate-600 hover:text-slate-900">
               Skills
             </a>
-            <a href="#about" className="nav-link text-slate-600 hover:text-slate-900">
-              About
+            <a href="#experience" className="nav-link text-slate-600 hover:text-slate-900">
+              Experience
+            </a>
+            <a
+              href="#contact"
+              className="nav-link hidden text-slate-600 hover:text-slate-900 sm:inline"
+            >
+              Contact
             </a>
             <a
               href={portfolio.links.resumeUrl}
@@ -66,25 +75,67 @@ export default function App() {
       </header>
 
       <main id="main-content" className="mx-auto max-w-3xl px-5 sm:px-6">
-        {/* Intro */}
-        <section id="top" className="pb-14 pt-12 sm:pb-16 sm:pt-16">
-          <h1
-            id="main-heading"
-            tabIndex={-1}
-            className="hero-title font-bold tracking-tight text-slate-900 outline-none"
-          >
-            Hi, I&apos;m {portfolio.name}.
-          </h1>
+        {/* Hero */}
+        <section id="top" className="pb-12 pt-10 sm:pb-14 sm:pt-14">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+            <div className="min-w-0 flex-1">
+              <p className="inline-flex items-center gap-2 text-xs font-medium text-slate-600">
+                <span
+                  aria-hidden="true"
+                  className="size-2 rounded-full bg-emerald-600"
+                />
+                <span>{portfolio.availability}</span>
+              </p>
 
-          <p className="mt-2 text-base font-medium text-slate-600">
-            {portfolio.role} · {portfolio.location}
-          </p>
+              <h1
+                id="main-heading"
+                tabIndex={-1}
+                className="hero-title mt-3 font-bold tracking-tight text-slate-900 outline-none"
+              >
+                Hi, I&apos;m {portfolio.name}.
+              </h1>
 
-          <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-slate-700">
-            {portfolio.intro}
-          </p>
+              <p className="mt-1.5 text-base font-medium text-slate-600">
+                {portfolio.role} · {portfolio.location}
+              </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+              <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-slate-700">
+                {portfolio.intro}
+              </p>
+            </div>
+
+            {/* Profile photo slot — leave photoUrl empty until you place public/photo.jpg */}
+            <div className="order-first shrink-0 sm:order-last">
+              {showPhoto ? (
+                <img
+                  src={portfolio.photoUrl}
+                  alt={portfolio.name}
+                  onError={() => setPhotoFailed(true)}
+                  className="size-24 rounded-2xl border border-slate-200 object-cover object-top sm:size-28"
+                />
+              ) : (
+                <div
+                  aria-label="Profile photo placeholder"
+                  className="flex size-24 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 text-slate-400 sm:size-28"
+                >
+                  <User className="size-9 stroke-[1.5]" aria-hidden="true" />
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+            <a
+              href={portfolio.links.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-md bg-[var(--accent)] px-3.5 py-2 font-medium text-white transition-colors hover:bg-[#163a66]"
+            >
+              <FileText className="size-4" aria-hidden="true" />
+              <span>Resume</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+
             <a
               href={portfolio.links.github}
               target="_blank"
@@ -122,17 +173,6 @@ export default function App() {
               <Mail className="size-4" aria-hidden="true" />
               <span>Email</span>
             </a>
-
-            <a
-              href={portfolio.links.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50"
-            >
-              <FileText className="size-4" aria-hidden="true" />
-              <span>Resume</span>
-              <ArrowUpRight className="size-3.5 text-slate-500" aria-hidden="true" />
-            </a>
           </div>
         </section>
 
@@ -148,34 +188,42 @@ export default function App() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm font-medium text-[var(--accent)] hover:underline"
             >
-              <span>All repos</span>
+              <span>All GitHub repos</span>
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
           </div>
 
-          <ul role="list" className="mt-6 divide-y divide-slate-200">
+          <ul role="list" className="mt-6 space-y-4">
             {projects.map((project) => (
-              <li key={project.id} className="py-6 first:pt-2 last:pb-0">
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                    <h3 className="text-base font-semibold text-slate-900">
-                      {project.title}
-                    </h3>
-                    {project.status && (
-                      <span className="text-xs font-medium text-slate-500">
-                        {project.status}
+              <li
+                key={project.id}
+                className="rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-slate-300"
+              >
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base font-semibold text-slate-900">
+                        {project.title}
+                      </h3>
+                      <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                        {project.category}
                       </span>
-                    )}
+                      {project.status && (
+                        <span className="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 text-xs font-medium text-[#1d4e89]">
+                          {project.status}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   {(project.liveUrl || project.githubUrl) && (
-                    <div className="flex shrink-0 flex-wrap items-center gap-4 text-sm font-medium">
+                    <div className="flex shrink-0 flex-wrap items-center gap-2 text-xs font-semibold">
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-7 items-center gap-0.5 text-[var(--accent)] hover:underline"
+                          className="inline-flex min-h-8 items-center gap-1 rounded-md bg-[var(--accent)] px-3 py-1.5 text-white transition-colors hover:bg-[#163a66]"
                         >
                           <span>Live Demo</span>
                           <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -186,21 +234,25 @@ export default function App() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-7 items-center gap-0.5 text-slate-700 hover:text-[var(--accent)] hover:underline"
+                          className="inline-flex min-h-8 items-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-slate-800 transition-colors hover:bg-slate-50"
                         >
+                          <GitHubIcon className="size-3.5" />
                           <span>GitHub</span>
-                          <ArrowUpRight className="size-3.5" aria-hidden="true" />
                         </a>
                       )}
                     </div>
                   )}
                 </div>
 
-                <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-slate-600 sm:text-[0.95rem]">
+                <p className="mt-2.5 max-w-[65ch] text-sm leading-relaxed text-slate-700">
                   {project.summary}
                 </p>
 
-                <p className="mt-2.5 text-xs font-medium text-slate-500">
+                <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-slate-600">
+                  {project.highlight}
+                </p>
+
+                <p className="mt-3 text-xs font-medium text-slate-500">
                   {project.tech.join(' · ')}
                 </p>
               </li>
@@ -227,35 +279,43 @@ export default function App() {
           </dl>
         </section>
 
-        {/* About (short internship + education summary) */}
-        <section id="about" className="border-t border-slate-200 py-12 sm:py-14">
+        {/* Experience & Education */}
+        <section id="experience" className="border-t border-slate-200 py-12 sm:py-14">
           <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            About
+            Experience &amp; Education
           </h2>
 
-          <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-600 sm:text-[0.95rem]">
-            <div>
-              <p className="font-medium text-slate-900">
-                {portfolio.experience.role} · {portfolio.experience.company}{' '}
-                <span className="font-normal text-slate-500">
-                  ({portfolio.experience.meta})
-                </span>
-              </p>
-              <p className="mt-1 max-w-[65ch]">{portfolio.experience.note}</p>
-            </div>
+          <div className="mt-6 space-y-6 text-sm leading-relaxed text-slate-600 sm:text-[0.95rem]">
+            {portfolio.experience.map((item) => (
+              <div key={item.company}>
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                  <p className="font-semibold text-slate-900">
+                    {item.role} · {item.company}
+                  </p>
+                  <p className="text-xs font-medium text-slate-500">{item.meta}</p>
+                </div>
+                <p className="mt-1.5 max-w-[65ch]">{item.summary}</p>
+              </div>
+            ))}
 
-            <div className="space-y-1.5">
+            <div className="border-t border-slate-100 pt-5 space-y-3">
               {portfolio.education.map((edu) => (
-                <p key={edu.degree}>
-                  <span className="font-medium text-slate-900">{edu.degree}</span>
-                  {' — '}
-                  {edu.school}{' '}
-                  <span className="text-slate-500">({edu.meta})</span>
-                </p>
+                <div
+                  key={edu.degree}
+                  className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between"
+                >
+                  <div>
+                    <p className="font-medium text-slate-900">{edu.degree}</p>
+                    <p className="text-slate-600">{edu.school}</p>
+                  </div>
+                  <p className="text-xs font-medium text-slate-500">{edu.meta}</p>
+                </div>
               ))}
             </div>
 
-            <p className="max-w-[65ch]">{portfolio.learning}</p>
+            <p className="border-t border-slate-100 pt-4 text-xs font-medium text-slate-500">
+              Certifications: {portfolio.certifications}
+            </p>
           </div>
         </section>
 
@@ -330,6 +390,10 @@ export default function App() {
               className="hover:text-slate-900"
             >
               LeetCode
+            </a>
+            <a href="#top" className="inline-flex items-center gap-1 hover:text-slate-900">
+              <ArrowUp className="size-3.5" aria-hidden="true" />
+              <span>Top</span>
             </a>
           </div>
         </div>

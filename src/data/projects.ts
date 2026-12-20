@@ -1,7 +1,9 @@
 export interface Project {
   id: string
   title: string
+  category: string
   summary: string
+  highlight: string
   tech: string[]
   liveUrl?: string
   githubUrl?: string
@@ -10,14 +12,17 @@ export interface Project {
 
 /**
  * Edit this array to add, remove, or update projects.
- * Only links you provide here are shown on the page.
+ * Only links you provide here are rendered on the page.
  */
 export const projects: Project[] = [
   {
     id: 'ledgerguard',
     title: 'LedgerGuard – Billing Engine',
+    category: 'Full Stack',
     summary:
-      'Workspace-based billing app built during my Infotact Solutions internship to manage customers, per-unit plans, monthly usage, draft/paid invoices, filtering, CSV export, and delete safeguards.',
+      'Workspace-based billing application built during my Infotact Solutions internship to manage customers, per-unit billing plans, and monthly usage records.',
+    highlight:
+      'Includes draft/sent/paid invoice tracking, filtering, CSV export, and safeguards preventing deletion of customers with billing history.',
     tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'JWT'],
     githubUrl: 'https://github.com/Harsh-codes04/ledgerguard-billing-engine',
     status: 'In progress',
@@ -25,32 +30,44 @@ export const projects: Project[] = [
   {
     id: 'kalasetu',
     title: 'KalaSetu – Provenance Demo',
+    category: 'Web App',
     summary:
-      'Client-side artisan product verification demo using a SHA-256 hash chain, product-passport creation, custom QR generation, and tamper simulation with the Web Crypto API.',
+      'Client-side artisan product verification demo helping buyers check authenticity using a SHA-256 hash chain built with the Web Crypto API.',
+    highlight:
+      'Supports product-passport creation, custom QR generation, and an interactive tamper simulation right in the browser.',
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Web Crypto API'],
     liveUrl: 'https://kalasetu-artisan-provenance.vercel.app/',
   },
   {
     id: 'hm-fashion-point',
     title: 'H&M Fashion Point',
+    category: 'Full Stack',
     summary:
-      'E-commerce website with validated login and registration, PHP session handling, a shopping cart, and an admin dashboard.',
+      'Fashion retail e-commerce website featuring customer sign-in, a shopping cart, and an admin dashboard for store management.',
+    highlight:
+      'Added input validation and PHP session management across the login and registration flow.',
     tech: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
     liveUrl: 'https://hm-fashionpoint.infinityfree.io/index.php',
   },
   {
     id: 'tic-tac-toe',
     title: 'Tic Tac Toe',
+    category: 'Frontend',
     summary:
-      'Responsive browser game with Player vs Player and Player vs AI modes, sound effects, and simple animations.',
+      'Responsive browser-based Tic Tac Toe game supporting both Player vs Player and Player vs AI gameplay.',
+    highlight:
+      'Includes sound effects, subtle animations, and mobile-friendly touch layout.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     githubUrl: 'https://github.com/Harsh-codes04/tic-tac-toe',
   },
   {
     id: 'abhis-hair-salon',
     title: "Abhi's Hair Salon",
+    category: 'Mobile',
     summary:
-      'Mobile salon management app focused on customer bookings, barber schedules, and membership plans.',
+      'Salon management application focused on customer appointment booking, barber schedules, and membership plans.',
+    highlight:
+      'Designed around streamlined booking workflows backed by Supabase.',
     tech: ['React Native', 'Supabase'],
     status: 'In progress',
   },
