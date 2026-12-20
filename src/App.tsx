@@ -79,18 +79,10 @@ export default function App() {
         <section id="top" className="pb-12 pt-10 sm:pb-14 sm:pt-14">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
             <div className="min-w-0 flex-1">
-              <p className="inline-flex items-center gap-2 text-xs font-medium text-slate-600">
-                <span
-                  aria-hidden="true"
-                  className="size-2 rounded-full bg-emerald-600"
-                />
-                <span>{portfolio.availability}</span>
-              </p>
-
               <h1
                 id="main-heading"
                 tabIndex={-1}
-                className="hero-title mt-3 font-bold tracking-tight text-slate-900 outline-none"
+                className="hero-title font-bold tracking-tight text-slate-900 outline-none"
               >
                 Hi, I&apos;m {portfolio.name}.
               </h1>
@@ -111,7 +103,7 @@ export default function App() {
                   src={portfolio.photoUrl}
                   alt={portfolio.name}
                   onError={() => setPhotoFailed(true)}
-                  className="size-24 rounded-2xl border border-slate-200 object-cover object-top sm:size-28"
+                  className="size-28 rounded-2xl border border-slate-200 object-cover object-top sm:size-32"
                 />
               ) : (
                 <div

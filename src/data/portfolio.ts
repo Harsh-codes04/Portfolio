@@ -2,12 +2,7 @@ export const portfolio = {
   name: 'Harsh Chendake',
   role: 'Aspiring Software Developer',
   location: 'Kolhapur, Maharashtra, India',
-  availability: 'Open to internships & placements',
-  /**
-   * Leave empty ("") to keep the photo slot empty.
-   * To add your photo: save it at `public/photo.jpg` and change this to `'/photo.jpg'`.
-   */
-  photoUrl: '',
+  photoUrl: '/photo.jpg',
   intro:
     'I build practical web applications with React, Node.js, JavaScript, and databases. Currently pursuing my MCA at DKTE, Ichalkaranji, while strengthening Java and DSA.',
   links: {
