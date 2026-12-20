@@ -20,11 +20,24 @@ export const projects: Project[] = [
     title: 'LedgerGuard – Billing Engine',
     category: 'Full Stack',
     summary:
-      'Workspace-based billing application built during my Infotact Solutions internship to manage customers, per-unit billing plans, and monthly usage records.',
+      'Workspace-based billing application built during my ongoing Infotact Solutions internship to manage customers, per-unit billing plans, and monthly usage records.',
     highlight:
       'Includes draft/sent/paid invoice tracking, filtering, CSV export, and safeguards preventing deletion of customers with billing history.',
     tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'JWT'],
+    liveUrl: 'https://ledgerguard-billing-engine.vercel.app/login',
     githubUrl: 'https://github.com/Harsh-codes04/ledgerguard-billing-engine',
+    status: 'In progress',
+  },
+  {
+    id: 'syncdoc',
+    title: 'SyncDoc – Collaborative Editor',
+    category: 'Full Stack',
+    summary:
+      'Real-time collaborative block-based document editor powered by an AST document engine and Yjs CRDT synchronization over Socket.IO.',
+    highlight:
+      'Features a document dashboard, block locking, Markdown and export utilities, and security/sanitization with DOMPurify and Helmet.',
+    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'Yjs', 'Tailwind CSS'],
+    githubUrl: 'https://github.com/Harsh-codes04/syncdoc-collaborative-editor',
     status: 'In progress',
   },
   {
@@ -56,8 +69,9 @@ export const projects: Project[] = [
     summary:
       'Responsive browser-based Tic Tac Toe game supporting both Player vs Player and Player vs AI gameplay.',
     highlight:
-      'Includes sound effects, subtle animations, and mobile-friendly touch layout.',
+      'Includes sound effects, subtle animations, and a mobile-friendly touch layout.',
     tech: ['HTML', 'CSS', 'JavaScript'],
+    liveUrl: 'https://harsh-codes04.github.io/tic-tac-toe/',
     githubUrl: 'https://github.com/Harsh-codes04/tic-tac-toe',
   },
   {
